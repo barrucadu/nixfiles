@@ -38,7 +38,7 @@ def file_ref(fpath):
 def find_inodes(base):
     """Return the set of inodes under the given base directory."""
 
-    inodes = dict()
+    inodes = {}
     for root, _, files in os.walk(base):
         for fname in files:
             fpath = os.path.join(root, fname)

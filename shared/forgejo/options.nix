@@ -36,12 +36,19 @@ with lib;
       '';
     };
 
+    runnerUuid = mkOption {
+      type = types.nullOr types.str;
+      default = null;
+      description = ''
+        UUID of the runner.  If not specified, the runner is not enabled.
+      '';
+    };
+
     runnerTokenPath = mkOption {
       type = types.nullOr types.path;
       default = null;
       description = ''
-        File in the format 'TOKEN=...' with the runner token.  If not specified,
-        the runner is not enabled.
+        File with the runner token.  Must be specified if `runnerUuid` is.
       '';
     };
 

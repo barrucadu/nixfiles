@@ -1,8 +1,8 @@
 {
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05-small";
-    hister = {
-      url = "github:asciimoo/hister";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11-small";
+    nogon = {
+      url = "github:asciimoo/nogon";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.flake-parts.follows = "flake-parts";
     };
@@ -43,7 +43,7 @@
     };
   };
 
-  outputs = { self, nixpkgs, hister, sops-nix, ... }@flakeInputs:
+  outputs = { self, nixpkgs, nogon, sops-nix, ... }@flakeInputs:
     let
       system = "x86_64-linux";
       pkgs = import nixpkgs {
@@ -67,7 +67,7 @@
               ./shared
               (./hosts + "/${name}" + /configuration.nix)
               (./hosts + "/${name}" + /hardware.nix)
-              hister.nixosModules.default
+              nogon.nixosModules.default
               sops-nix.nixosModules.sops
             ] ++ extraModules;
           };
@@ -133,7 +133,7 @@
                   ./shared/finder/options.nix
                   ./shared/forgejo/options.nix
                   ./shared/foundryvtt/options.nix
-                  ./shared/hister/options.nix
+                  ./shared/nogon/options.nix
                   ./shared/minecraft/options.nix
                   ./shared/oci-containers/options.nix
                   ./shared/pleroma/options.nix

@@ -1,16 +1,16 @@
-# [hister][] is a locally hosted search engine, with a browser plugin to make it
+# [nogon][] is a locally hosted search engine, with a browser plugin to make it
 # easy to index things as you find them.
 #
 # **Backups:** contents of the `dataDir`.
 #
 # **Erase your darlings:** overrides the `dataDir`.
 #
-# [hister]: https://hister.org/
+# [nogon]: https://nogon.org/
 { config, lib, pkgs, ... }:
 
 with lib;
 let
-  cfg = config.nixfiles.hister;
+  cfg = config.nixfiles.nogon;
 
   oidc_config = {
     client_id = cfg.oidc.clientId;
@@ -24,11 +24,12 @@ in
   ];
 
   config = mkIf cfg.enable {
-    services.hister = {
+    services.nogon = {
       enable = true;
       port = cfg.port;
+      user = "nogon";
       group = "nogroup";
-      dataDir = config.users.users.hister.home;
+      dataDir = config.users.users.nogon.home;
       environmentFile = cfg.environmentFile;
       settings = {
         app = {
@@ -43,9 +44,9 @@ in
         };
       };
     };
-    systemd.services.hister.serviceConfig.ReadWritePaths = config.users.users.hister.home;
+    systemd.services.nogon.serviceConfig.ReadWritePaths = config.users.users.nogon.home;
 
-    users.users.hister = {
+    users.users.nogon = {
       uid = 983;
       group = "nogroup";
       home = cfg.dataDir;
@@ -53,20 +54,20 @@ in
       isSystemUser = true;
     };
 
-    nixfiles.restic-backups.backups.hister = {
+    nixfiles.restic-backups.backups.nogon = {
       prepareCommand = ''
-        /run/wrappers/bin/sudo ${pkgs.systemd}/bin/systemctl stop hister
+        /run/wrappers/bin/sudo ${pkgs.systemd}/bin/systemctl stop nogon
       '';
       cleanupCommand = ''
-        /run/wrappers/bin/sudo ${pkgs.systemd}/bin/systemctl start hister
+        /run/wrappers/bin/sudo ${pkgs.systemd}/bin/systemctl start nogon
       '';
       paths = [
-        config.users.users.hister.home
+        config.users.users.nogon.home
       ];
     };
     nixfiles.restic-backups.sudoRules = [
-      { command = "${pkgs.systemd}/bin/systemctl stop hister"; }
-      { command = "${pkgs.systemd}/bin/systemctl start hister"; }
+      { command = "${pkgs.systemd}/bin/systemctl stop nogon"; }
+      { command = "${pkgs.systemd}/bin/systemctl start nogon"; }
     ];
   };
 }

@@ -3,12 +3,12 @@
 with lib;
 
 {
-  options.nixfiles.hister = {
+  options.nixfiles.nogon = {
     enable = mkOption {
       type = types.bool;
       default = false;
       description = ''
-        Enable the [hister](https://hister.org/) service.
+        Enable the [nogon](https://nogon.org/) service.
       '';
     };
 
@@ -16,13 +16,13 @@ with lib;
       type = types.int;
       default = 46556;
       description = ''
-        Port (on 127.0.0.1) to expose hister on.
+        Port (on 127.0.0.1) to expose nogon on.
       '';
     };
 
     dataDir = mkOption {
       type = types.str;
-      default = "/var/lib/hister";
+      default = "/var/lib/nogon";
       description = ''
         Directory to store the search database in.
 
@@ -35,7 +35,7 @@ with lib;
       type = types.str;
       example = "search.nyarlathotep.lan";
       description = ''
-        Domain which hister will be exposed on.
+        Domain which nogon will be exposed on.
       '';
     };
 
@@ -62,7 +62,7 @@ with lib;
         description = ''
           Allow OIDC authentication.
 
-          If enabled, the environment file must include HISTER__SERVER__OAUTH__OIDC__CLIENT_SECRET.
+          If enabled, the environment file must include NOGON__SERVER__OAUTH__OIDC__CLIENT_SECRET.
         '';
       };
 

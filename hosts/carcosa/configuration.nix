@@ -300,6 +300,7 @@ in
   nixfiles.forgejo.enable = true;
   nixfiles.forgejo.domain = "git.barrucadu.dev";
   nixfiles.forgejo.adminUserPasswordPath = config.sops.secrets."nixfiles/forgejo/admin_password".path;
+  nixfiles.forgejo.runnerUuid = "6e2cd2ab-fb6b-4cda-b29a-03b89ac25e34";
   nixfiles.forgejo.runnerTokenPath = config.sops.secrets."nixfiles/forgejo/runner_token".path;
   sops.secrets."nixfiles/forgejo/admin_password" = { owner = "forgejo"; };
   sops.secrets."nixfiles/forgejo/runner_token" = { };

@@ -31,7 +31,7 @@ in
     ./finder
     ./forgejo
     ./foundryvtt
-    ./hister
+    ./nogon
     ./host-templates
     ./minecraft
     ./oci-containers
@@ -48,10 +48,12 @@ in
     #############################################################################
 
     # The NixOS release to be compatible with for stateful data such as databases.
-    system.stateVersion = "25.05";
+    system.stateVersion = "26.11";
 
     # Only keep the last 500MiB of systemd journal.
-    services.journald.extraConfig = "SystemMaxUse=500M";
+    services.journald.settings.Journal = {
+      SystemMaxUse = "500M";
+    };
 
     # Collect nix store garbage and optimise daily.
     nix.gc.automatic = true;

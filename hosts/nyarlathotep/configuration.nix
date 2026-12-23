@@ -284,7 +284,7 @@ in
   '';
 
   services.caddy.virtualHosts."search.lan.barrucadu.co.uk".extraConfig = caddyVHost { } ''
-    reverse_proxy http://localhost:${toString config.nixfiles.hister.port}
+    reverse_proxy http://localhost:${toString config.nixfiles.nogon.port}
   '';
 
   services.caddy.virtualHosts."todo.lan.barrucadu.co.uk".extraConfig = caddyVHost { } ''
@@ -420,7 +420,7 @@ in
   # see authelia_clients.yaml
   sops.secrets."services/authelia/oidc_client_secrets/donetick".owner = config.users.users.authelia.name;
   sops.secrets."services/authelia/oidc_client_secrets/grafana".owner = config.users.users.authelia.name;
-  sops.secrets."services/authelia/oidc_client_secrets/hister".owner = config.users.users.authelia.name;
+  sops.secrets."services/authelia/oidc_client_secrets/nogon".owner = config.users.users.authelia.name;
   sops.secrets."services/authelia/oidc_client_secrets/vikunja".owner = config.users.users.authelia.name;
 
 
@@ -443,19 +443,19 @@ in
 
 
   ###############################################################################
-  ## hister
+  ## nogon
   ###############################################################################
 
-  nixfiles.hister.enable = true;
-  nixfiles.hister.domain = "search.lan.barrucadu.co.uk";
-  nixfiles.hister.https = true;
-  nixfiles.hister.environmentFile = config.sops.secrets."nixfiles/hister/env".path;
-  nixfiles.hister.oidc = {
+  nixfiles.nogon.enable = true;
+  nixfiles.nogon.domain = "search.lan.barrucadu.co.uk";
+  nixfiles.nogon.https = true;
+  nixfiles.nogon.environmentFile = config.sops.secrets."nixfiles/nogon/env".path;
+  nixfiles.nogon.oidc = {
     enable = true;
     clientId = "_AM4pCMmJR67ZL~lnEFbZoECoHdndD5oJIYKtAOghMAnx1C_au_enqPjIPSH4v0xOxQhCj20";
     authUrl = "https://auth.lan.barrucadu.co.uk";
   };
-  sops.secrets."nixfiles/hister/env" = { };
+  sops.secrets."nixfiles/nogon/env" = { };
 
 
   ###############################################################################
@@ -608,7 +608,14 @@ in
   ###############################################################################
 
   services.dockerRegistry.enable = true;
-  virtualisation.containers.registries.insecure = [ "localhost:${toString config.services.dockerRegistry.port}" ];
+  virtualisation.containers.registries.settings = {
+    registry = [
+      {
+        location = "localhost:${toString config.services.dockerRegistry.port}";
+        insecure = true;
+      }
+    ];
+  };
 
 
   ###############################################################################
