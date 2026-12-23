@@ -70,7 +70,7 @@ let
       '';
       postStop = ''
         if [[ "$SERVICE_RESULT" != "success" ]]; then
-          ${pkgs.awscli}/bin/aws sns publish \
+          ${pkgs.awscli2}/bin/aws sns publish \
             --topic-arn "arn:aws:sns:eu-west-1:197544591260:host-notifications" \
             --subject "Alert: ${config.networking.hostName}" \
             --message "${name} backup failed: ''${SERVICE_RESULT}"
@@ -105,7 +105,7 @@ let
       };
       postStop = ''
         if [[ "$SERVICE_RESULT" != "success" ]]; then
-          ${pkgs.awscli}/bin/aws sns publish \
+          ${pkgs.awscli2}/bin/aws sns publish \
             --topic-arn "arn:aws:sns:eu-west-1:197544591260:host-notifications" \
             --subject "Alert: ${config.networking.hostName}" \
             --message "restic-check service failed: ''${SERVICE_RESULT}"

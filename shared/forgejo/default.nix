@@ -80,13 +80,13 @@ in
         '';
     };
 
-    services.gitea-actions-runner = {
+    services.forgejo-runner = {
       package = pkgs.forgejo-runner;
-      instances.default = mkIf (cfg.runnerTokenPath != null) {
+      instances.default = mkIf (cfg.runnerUuid != null) {
         enable = true;
-        name = "default";
         url = config.services.forgejo.settings.server.ROOT_URL;
-        tokenFile = cfg.runnerTokenPath;
+        settings.server.connections.default.uuid = cfg.runnerUuid;
+        secrets.server.connections.default.token_url = cfg.runnerTokenPath;
         labels = [
           "nix:docker://mirror.gcr.io/nixos/nix:2.33.5"
         ];

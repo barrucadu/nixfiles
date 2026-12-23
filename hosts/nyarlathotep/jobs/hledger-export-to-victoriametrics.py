@@ -479,6 +479,6 @@ for name, values in metrics.items():
             ).raise_for_status()
 
 if not DRY_RUN:
-    requests.get(
+    requests.post(
         f"{VICTORIAMETRICS_URI}/internal/resetRollupResultCache"
     ).raise_for_status()

@@ -608,7 +608,14 @@ in
   ###############################################################################
 
   services.dockerRegistry.enable = true;
-  virtualisation.containers.registries.insecure = [ "localhost:${toString config.services.dockerRegistry.port}" ];
+  virtualisation.containers.registries.settings = {
+    registry = [
+      {
+        location = "localhost:${toString config.services.dockerRegistry.port}";
+        insecure = true;
+      }
+    ];
+  };
 
 
   ###############################################################################

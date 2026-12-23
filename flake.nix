@@ -1,6 +1,6 @@
 {
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05-small";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11-small";
     nogon = {
       url = "github:asciimoo/nogon";
       inputs.nixpkgs.follows = "nixpkgs";
