@@ -31,7 +31,7 @@ in
     ./finder
     ./forgejo
     ./foundryvtt
-    ./hister
+    ./nogon
     ./host-templates
     ./minecraft
     ./oci-containers

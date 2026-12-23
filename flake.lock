@@ -66,29 +66,6 @@
         "type": "github"
       }
     },
-    "hister": {
-      "inputs": {
-        "flake-parts": [
-          "flake-parts"
-        ],
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1795112434,
-        "narHash": "sha256-gaEEoQvvKYhh22VIWqGM/J5avS/OreCH04RAeu4WrHg=",
-        "owner": "asciimoo",
-        "repo": "hister",
-        "rev": "deffe927cd2c55c484efcd4602bd4e648015025c",
-        "type": "github"
-      },
-      "original": {
-        "owner": "asciimoo",
-        "repo": "hister",
-        "type": "github"
-      }
-    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1795147381,
@@ -102,6 +79,29 @@
         "owner": "NixOS",
         "ref": "nixos-26.05-small",
         "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nogon": {
+      "inputs": {
+        "flake-parts": [
+          "flake-parts"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798038319,
+        "narHash": "sha256-88XpnRHi8kcx+5lGeoQOjn4nD1hFcbcoCpYMYgszmJk=",
+        "owner": "asciimoo",
+        "repo": "nogon",
+        "rev": "063ffe6f3a1b72fef0bb177429db27a13fbba309",
+        "type": "github"
+      },
+      "original": {
+        "owner": "asciimoo",
+        "repo": "nogon",
         "type": "github"
       }
     },
@@ -159,8 +159,8 @@
         "bookdb": "bookdb",
         "flake-parts": "flake-parts",
         "gitignore": "gitignore",
-        "hister": "hister",
         "nixpkgs": "nixpkgs",
+        "nogon": "nogon",
         "prometheus-awair-exporter": "prometheus-awair-exporter",
         "resolved": "resolved",
         "rust-overlay": "rust-overlay",

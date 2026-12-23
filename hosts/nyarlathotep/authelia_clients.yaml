@@ -25,10 +25,10 @@ identity_providers:
           - "profile"
           - "email"
           - "groups"
-      # https://hister.org/docs/configuration#oauth
-      - client_name: "hister"
+      # https://nogon.eu/docs/configuration#oauth
+      - client_name: "nogon"
         client_id: "_AM4pCMmJR67ZL~lnEFbZoECoHdndD5oJIYKtAOghMAnx1C_au_enqPjIPSH4v0xOxQhCj20"
-        client_secret: {{ secret "/run/secrets/services/authelia/oidc_client_secrets/hister"  | mindent 10 "|" | msquote }}
+        client_secret: {{ secret "/run/secrets/services/authelia/oidc_client_secrets/nogon"  | mindent 10 "|" | msquote }}
         token_endpoint_auth_method: "client_secret_post"
         authorization_policy: "one_factor"
         redirect_uris:
