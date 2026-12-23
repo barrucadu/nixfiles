@@ -7,9 +7,7 @@ import io
 import os
 import subprocess
 import sys
-
 from decimal import Decimal
-
 
 DRY_RUN = "--dry-run" in sys.argv
 
@@ -162,11 +160,9 @@ def preprocess_group_credits_debits(postings, only_leaves=False):
         credits_debits_by_date[posting["date"]] = credits_debits
 
     # Project accounts through all time
-    for timestamp in credits_debits_by_date.keys():
-        credits_debits = credits_debits_by_date[timestamp]
+    for credits_debits in credits_debits_by_date.values():
         for k in all_keys:
             credits_debits[k] = credits_debits.get(k, {"credit": 0, "debit": 0})
-        credits_debits_by_date[timestamp] = credits_debits
 
     return credits_debits_by_date
 
@@ -191,7 +187,7 @@ def preprocess_prices(gbp_prices, credits_debits):
         ("target_currency", target_currency),
     )
 
-    all_timestamps = {date_to_timestamp(date): True for date in credits_debits.keys()}
+    all_timestamps = {date_to_timestamp(date): True for date in credits_debits}
 
     # gbp_fx_rates_by_timestamp :: timestamp => currency => gbp_exchange_rate
     gbp_fx_rates_by_timestamp = {}

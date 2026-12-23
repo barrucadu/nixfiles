@@ -9,7 +9,7 @@ SOURCE_DIR = "/mnt/nas/misc/youtube"
 VIDEO_URL = "https://www.youtube.com/watch?v="
 
 print("#!/bin/sh")
-print("")
+print()
 
 for dirpath, dirnames, filenames in os.walk(SOURCE_DIR, topdown=True):
     for dirname in dirnames:

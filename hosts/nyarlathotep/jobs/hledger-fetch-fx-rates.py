@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 
-from html.parser import HTMLParser
-
 import os
-import requests
 import sys
 import time
+from html.parser import HTMLParser
+
+import requests
 
 DRY_RUN = "--dry-run" in sys.argv
 
@@ -32,6 +32,7 @@ def get_financial_times(url):
     finder = PriceFinder()
     finder.feed(r.text)
     if finder.found is None:
+        # ruff: ignore[TRY002]
         raise Exception("could not find price")
     else:
         return finder.found
@@ -62,12 +63,13 @@ COMMODITIES = [
 ]
 
 with sys.stdout if DRY_RUN else open(os.environ["PRICE_FILE"], "a") as f:
-    print("", file=f)
+    print(file=f)
 
     for commodity in COMMODITIES:
         symbol = commodity[0]
         try:
             rate = commodity[-1](commodity[-2])
             print(f"P {DATE} {symbol} £{rate}", file=f)
+        # ruff: ignore[BLE001]
         except Exception as e:
             print(f"; '{symbol}': {e}", file=f)

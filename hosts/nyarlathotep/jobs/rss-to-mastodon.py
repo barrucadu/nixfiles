@@ -17,16 +17,17 @@ Options:
   -v <visibility>    visibility of entries [default: public]
 """
 
-import bs4
-import docopt
-import feedparser
 import html.parser
 import http.client
 import os
 import pathlib
-import requests
 import sys
 import time
+
+import bs4
+import docopt
+import feedparser
+import requests
 
 args = docopt.docopt(__doc__)
 dry_run = args["--dry-run"]
